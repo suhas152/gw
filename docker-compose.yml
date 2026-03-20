@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: gigshield
+      POSTGRES_USER: giguser
+      POSTGRES_PASSWORD: gigpass
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://giguser:gigpass@db:5432/gigshield
+      JWT_SECRET: gigshield_jwt_secret_2024
+      AI_SERVICE_URL: http://ai-service:8000
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  ai-service:
+    build: ./ai-service
+    ports:
+      - "8001:8000"
+    environment:
+      DATABASE_URL: postgresql://giguser:gigpass@db:5432/gigshield
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:5000
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,110 @@
+{
+  "POST /auth/register": {
+    "user": { "id": "uuid-xxx", "name": "Rahul Kumar", "phone": "9876543210", "role": "worker" },
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  },
+
+  "POST /auth/login": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "user": { "id": "uuid-xxx", "name": "Rahul Kumar", "phone": "9876543210", "role": "worker", "pincode": "400050", "city": "Mumbai" }
+  },
+
+  "POST /policy/create": {
+    "policy": {
+      "id": "policy-uuid",
+      "user_id": "user-uuid",
+      "week_start": "2024-01-15",
+      "week_end": "2024-01-21",
+      "weekly_premium": 312.50,
+      "coverage_amount": 2400.00,
+      "coverage_hours": 48,
+      "status": "active",
+      "is_paid": false
+    },
+    "risk_score": 0.724,
+    "risk_level": "high",
+    "weekly_premium": 312.50,
+    "coverage_amount": 2400.00,
+    "risk_factors": {
+      "rain_risk": 0.80,
+      "heat_risk": 0.20,
+      "aqi_risk": 0.35,
+      "zone_risk": 0.72
+    }
+  },
+
+  "POST /claim/trigger (admin)": {
+    "success": true,
+    "event": {
+      "id": "event-uuid",
+      "pincode": "400050",
+      "event_type": "heavy_rain",
+      "event_value": 65.0,
+      "threshold_value": 50.0,
+      "hours_affected": 4.0
+    },
+    "message": "Claims auto-processed"
+  },
+
+  "GET /dashboard/user": {
+    "user": { "name": "Rahul Kumar", "city": "Mumbai", "pincode": "400050", "work_type": "food_delivery" },
+    "active_policy": {
+      "id": "policy-uuid",
+      "week_start": "2024-01-15",
+      "week_end": "2024-01-21",
+      "weekly_premium": 312.50,
+      "coverage_amount": 2400.00,
+      "is_paid": true,
+      "risk_score": 0.724
+    },
+    "recent_claims": [
+      {
+        "id": "claim-uuid",
+        "event_type": "heavy_rain",
+        "hours_lost": 4.0,
+        "payout_amount": 266.67,
+        "status": "paid",
+        "transaction_id": "PAY_1705123456_ABC123",
+        "created_at": "2024-01-17T14:30:00Z"
+      }
+    ],
+    "total_payouts": 266.67,
+    "earnings_protected": 2400.00,
+    "weekly_income_estimate": 4000
+  },
+
+  "GET /dashboard/admin": {
+    "total_users": 1247,
+    "active_users": 1189,
+    "policies": { "total": "3421", "active": "1189", "claimed": "892" },
+    "claims": { "total": "2341", "paid": "2198", "flagged": "143" },
+    "fraud_alerts": 143,
+    "total_payouts": 892450.00,
+    "risk_heatmap": [
+      { "pincode": "110001", "city": "Delhi", "avg_risk": 0.82, "workers": 234 },
+      { "pincode": "400050", "city": "Mumbai", "avg_risk": 0.74, "workers": 189 },
+      { "pincode": "500001", "city": "Hyderabad", "avg_risk": 0.67, "workers": 156 }
+    ]
+  },
+
+  "POST /fraud/check (AI service)": {
+    "fraud_score": 0.15,
+    "is_suspicious": false,
+    "flags": [],
+    "action": "approve"
+  },
+
+  "POST /risk/score (AI service)": {
+    "risk_score": 0.724,
+    "risk_level": "high",
+    "weekly_premium": 312.50,
+    "coverage_amount": 2400.00,
+    "risk_factors": {
+      "rain_risk": 0.80,
+      "heat_risk": 0.20,
+      "aqi_risk": 0.35,
+      "zone_risk": 0.72
+    },
+    "model": "XGBoost-v1"
+  }
+}
